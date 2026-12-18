@@ -3,7 +3,7 @@ import { newId, nextOfferNumber, readDb, writeDb } from "@/lib/db";
 import type { Offer, OfferItem } from "@/lib/types";
 
 export async function GET() {
-  const db = readDb();
+  const db = await readDb();
   const offers = [...db.offers].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return NextResponse.json(offers);
 }
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   if (!customerName) return NextResponse.json({ error: "Kundenname fehlt." }, { status: 400 });
   if (items.length === 0) return NextResponse.json({ error: "Mindestens eine Position erforderlich." }, { status: 400 });
 
-  const db = readDb();
+  const db = await readDb();
   const vatRate = Math.min(25, Math.max(0, Number(body.vatRate) || 0)) || db.settings.vatRate;
   const offer: Offer = {
     id: newId(),
@@ -49,6 +49,6 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   };
   db.offers.push(offer);
-  writeDb(db);
+  await writeDb(db);
   return NextResponse.json(offer, { status: 201 });
 }

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function OfferDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const db = readDb();
+  const db = await readDb();
   const offer = db.offers.find((o) => o.id === id);
   if (!offer) notFound();
 

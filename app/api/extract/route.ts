@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   if (!text) {
     return NextResponse.json({ error: "Bitte Text eingeben." }, { status: 400 });
   }
-  const { settings } = readDb();
+  const { settings } = await readDb();
   const result = await extractOffer(text.slice(0, 5000), settings);
   return NextResponse.json(result);
 }

@@ -21,7 +21,21 @@ npm install
 npm run dev
 ```
 
-Die App läuft unter http://localhost:3000. Daten werden lokal in `data/db.json` gespeichert.
+Die App läuft unter http://localhost:3000.
+
+- **Lokal** werden Daten in `data/db.json` gespeichert (wird automatisch angelegt).
+- **Mit Cloud-Datenbank** (`DATABASE_URL` gesetzt, z. B. Neon Postgres) liegen alle Daten
+  in einer Tabelle `kv` – erforderlich für Deployments wie Vercel, wo das Dateisystem
+  flüchtig ist. Bestehende lokale Daten bleiben beim lokalen Dateimodus unangetastet.
+
+## Deployment (Vercel + Neon)
+
+1. Repo auf [vercel.com/new](https://vercel.com/new) importieren und deployen (Framework wird automatisch erkannt).
+2. Im Vercel-Projekt: Tab **Storage** → **Neon** auswählen → Datenbank erstellen (Free-Tier genügt).
+   Vercel setzt `DATABASE_URL` automatisch als Umgebungsvariable.
+3. Redeploy auslösen. Danach liegen Kunden, Angebote und Einstellungen in Neon – dauerhaft.
+
+Optional (KI-Extraktion): `MISTRAL_API_KEY` unter *Settings → Environment Variables* setzen.
 
 ### Optionale KI-Extraktion
 
