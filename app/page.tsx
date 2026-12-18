@@ -6,8 +6,8 @@ import StatusBadge from "@/components/StatusBadge";
 
 export const dynamic = "force-dynamic";
 
-export default function Dashboard() {
-  const db = readDb();
+export default async function Dashboard() {
+  const db = await readDb();
   const totals = db.offers.map((o) => offerTotals(o));
   const acceptedSum = db.offers
     .map((o, i) => (o.status === "accepted" ? totals[i].gross : 0))

@@ -6,8 +6,8 @@ import StatusBadge from "@/components/StatusBadge";
 
 export const dynamic = "force-dynamic";
 
-export default function OffersPage() {
-  const db = readDb();
+export default async function OffersPage() {
+  const db = await readDb();
   const offers = [...db.offers].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return (
