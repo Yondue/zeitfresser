@@ -26,11 +26,17 @@ Die App läuft unter http://localhost:3000. Daten werden lokal in `data/db.json`
 ### Optionale KI-Extraktion
 
 Ohne Konfiguration nutzt die App die regelbasierte Extraktion. Für deutlich bessere Ergebnisse
-bei freiem Sprachinput einen Mistral-API-Key setzen:
+bei freiem Sprachinput einen Mistral-API-Key setzen (Key erstellen auf
+[console.mistral.ai](https://console.mistral.ai) unter *API Keys*):
 
 ```bash
-MISTRAL_API_KEY=... npm run dev
+cp .env.example .env
+# .env öffnen und MISTRAL_API_KEY eintragen, dann:
+npm run dev
 ```
+
+Ob die KI-Extraktion aktiv ist, zeigt die App nach dem Extrahieren direkt über dem
+Angebotsformular an („Mit KI extrahiert").
 
 ## Tech-Stack
 
